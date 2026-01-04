@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GokceMauiOdev.Views.GorevDetaySayfasi"
+             Title="Görev Detayı">
+    <VerticalStackLayout Spacing="15" Padding="20">
+        <Entry x:Name="BaslikEntry" Placeholder="Görev Başlığı" Text="{Binding Title}"/>
+        <Editor x:Name="DetayEditor" Placeholder="Detaylar..." HeightRequest="100" Text="{Binding Detail}"/>
+        <DatePicker Date="{Binding Date}" Format="dd.MM.yyyy"/>
+        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+            <Label Text="Tamamlandı mı?" VerticalOptions="Center"/>
+            <Switch IsToggled="{Binding IsDone}"/>
+        </HorizontalStackLayout>
+        
+        <Button Text="Kaydet" Clicked="Kaydet_Clicked" BackgroundColor="Purple" TextColor="White"/>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GokceMauiOdev.Views.KurlarSayfasi"
+             Title="Kurlar">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Yenile" Clicked="Yenile_Tiklandi" Order="Primary" Priority="0"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+        <CollectionView x:Name="KurListesi">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="10,5" Padding="15" CornerRadius="10" BackgroundColor="#2c2c2c" BorderColor="Transparent">
+                        <Grid ColumnDefinitions="*, *, *">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="White" FontSize="18"/>
+                                <Label Text="{Binding Change}" TextColor="White" FontSize="12"/>
+                            </VerticalStackLayout>
+                            
+                            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                                <Label Text="ALIŞ" TextColor="Gray" FontSize="10"/>
+                                <Label Text="{Binding Buying}" TextColor="White" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="2" HorizontalOptions="End">
+                                <Label Text="SATIŞ" TextColor="Gray" FontSize="10"/>
+                                <Label Text="{Binding Selling}" TextColor="White" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid x:Name="YuklemeEkrani" IsVisible="False" BackgroundColor="#80000000" HorizontalOptions="Fill" VerticalOptions="Fill">
+            <ActivityIndicator IsRunning="True" Color="White" VerticalOptions="Center" HorizontalOptions="Center" HeightRequest="50" WidthRequest="50"/>
+        </Grid>
+    </Grid>
+</ContentPage>

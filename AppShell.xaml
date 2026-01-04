@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="GokceMauiOdev.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:GokceMauiOdev.Views"
+    Title="GokceMauiOdev">
+
+    <FlyoutItem Title="Giriş" Icon="home.png">
+        <ShellContent ContentTemplate="{DataTemplate views:GirisSayfasi}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Kurlar" Icon="currency.png">
+        <ShellContent ContentTemplate="{DataTemplate views:KurlarSayfasi}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Haberler" Icon="news.png">
+        <ShellContent ContentTemplate="{DataTemplate views:HaberlerSayfasi}" />
+    </FlyoutItem>
+    
+    <FlyoutItem Title="Hava Durumu" Icon="weather.png">
+        <ShellContent ContentTemplate="{DataTemplate views:HavaDurumuSayfasi}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Yapılacaklar" Icon="todo.png">
+        <ShellContent ContentTemplate="{DataTemplate views:YapilacaklarSayfasi}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Ayarlar" Icon="settings.png">
+        <ShellContent ContentTemplate="{DataTemplate views:AyarlarSayfasi}" />
+    </FlyoutItem>
+
+</Shell>

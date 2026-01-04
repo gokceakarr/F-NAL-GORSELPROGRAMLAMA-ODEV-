@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GokceMauiOdev.Views.HaberlerSayfasi"
+             Title="Haberler">
+
+    <Grid RowDefinitions="Auto, *">
+        
+        <ScrollView Grid.Row="0" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="0,10">
+            <HorizontalStackLayout Spacing="10" Padding="10,0">
+                <Button Text="MANŞET" 
+                        Clicked="KategoriDegistir" 
+                        CommandParameter="https://www.trthaber.com/manset_articles.rss"
+                        BackgroundColor="#D10000" TextColor="White" HeightRequest="40" CornerRadius="20"/>
+
+                <Button Text="EKONOMİ" 
+                        Clicked="KategoriDegistir" 
+                        CommandParameter="https://www.trthaber.com/ekonomi_articles.rss"
+                        BackgroundColor="#333333" TextColor="White" HeightRequest="40" CornerRadius="20"/>
+
+                <Button Text="SPOR" 
+                        Clicked="KategoriDegistir" 
+                        CommandParameter="https://www.trthaber.com/spor_articles.rss"
+                        BackgroundColor="#333333" TextColor="White" HeightRequest="40" CornerRadius="20"/>
+
+                <Button Text="BİLİM/TEK" 
+                        Clicked="KategoriDegistir" 
+                        CommandParameter="https://www.trthaber.com/bilim_teknoloji_articles.rss"
+                        BackgroundColor="#333333" TextColor="White" HeightRequest="40" CornerRadius="20"/>
+
+                <Button Text="GÜNCEL" 
+                        Clicked="KategoriDegistir" 
+                        CommandParameter="https://www.trthaber.com/guncel_articles.rss"
+                        BackgroundColor="#333333" TextColor="White" HeightRequest="40" CornerRadius="20"/>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <CollectionView x:Name="HaberListesi" Grid.Row="1" SelectionMode="Single" SelectionChanged="HaberSecildi">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="10,5" Padding="0" CornerRadius="10" IsClippedToBounds="True" BackgroundColor="#2c2c2c" BorderColor="Transparent">
+                        <Grid RowDefinitions="200, Auto">
+                            <Image Grid.Row="0" Source="{Binding ImageUrl}" Aspect="AspectFill" HeightRequest="200"/>
+                            <VerticalStackLayout Grid.Row="1" Padding="15">
+                                <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16" TextColor="White" MaxLines="2" LineBreakMode="TailTruncation"/>
+                                <Label Text="{Binding PubDate}" FontSize="12" TextColor="#aaaaaa" Margin="0,5,0,0"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        <ActivityIndicator x:Name="Yukleniyor" Grid.Row="1" IsRunning="False" IsVisible="False" Color="White" VerticalOptions="Center" HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>

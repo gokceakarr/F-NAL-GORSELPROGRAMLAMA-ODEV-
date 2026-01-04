@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GokceMauiOdev.Views.HavaDurumuSayfasi"
+             Title="Hava Durumu">
+
+    <Grid RowDefinitions="Auto, *">
+        <Frame Margin="10" Padding="0" BackgroundColor="#2c2c2c" BorderColor="Transparent" CornerRadius="10">
+            <HorizontalStackLayout Padding="10" Spacing="10">
+                <Entry x:Name="SehirGiris" 
+                       Placeholder="Şehir Giriniz (Örn: Bartın)" 
+                       TextColor="White"
+                       PlaceholderColor="Gray"
+                       WidthRequest="250"/>
+                
+                <Button Text="EKLE (+)" 
+                        Clicked="SehirEkle" 
+                        BackgroundColor="Green" 
+                        TextColor="White"
+                        FontAttributes="Bold"/>
+            </HorizontalStackLayout>
+        </Frame>
+
+        <CollectionView x:Name="SehirListesi" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="10,5" Padding="10" CornerRadius="10" BackgroundColor="#1a1a1a" BorderColor="Gray">
+                        <VerticalStackLayout Spacing="5">
+                            
+                            <Label Text="{Binding Name}" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="White"
+                                   HorizontalOptions="Start"
+                                   Margin="5,0,0,5"/>
+                            
+                            <WebView Source="{Binding Source}" 
+                                     HeightRequest="160" 
+                                     WidthRequest="350"
+                                     HorizontalOptions="Center"/>
+                                     
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
